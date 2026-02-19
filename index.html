@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Cakes | Order Online</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fff0f3; text-align: center; color: #333; margin: 0; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 400px; margin: auto; border: 2px solid #ff4d6d; }
+        h1 { color: #ff4d6d; font-size: 2.2em; margin-bottom: 10px; }
+        img { width: 100%; border-radius: 15px; margin-bottom: 15px; }
+        p { font-size: 1.1em; color: #666; }
+        input, select, textarea { width: 95%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; }
+        .btn { background: #25d366; color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 1.2em; margin-top: 10px; }
+        .btn:hover { background: #1ebe57; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>✨ Magic Cakes ✨</h1>
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="Cakes" id="cakeImage">
+    <p>Premium Homemade Cakes for Your Special Moments!</p>
+    
+    <input type="text" id="name" placeholder="Your Full Name">
+    <select id="cake">
+        <option value="Chocolate Gateau">Chocolate Gateau - Rs. 4500</option>
+        <option value="Vanilla Dream">Vanilla Dream - Rs. 3800</option>
+        <option value="Red Velvet">Red Velvet - Rs. 5200</option>
+        <option value="Custom Cake">Custom Design (Ask Price)</option>
+    </select>
+    <textarea id="msg" placeholder="Message to be written on the cake..."></textarea>
+    
+    <button class="btn" onclick="sendOrder()">Order via WhatsApp 💬</button>
+</div>
+
+<script>
+    function sendOrder() {
+        let phone = "94771234567"; // මෙතනට ඔයාගේ NO එක දාන්න (94ත් එක්ක)
+        let name = document.getElementById('name').value;
+        let cake = document.getElementById('cake').value;
+        let msg = document.getElementById('msg').value;
+        
+        if(!name) { alert("Please enter your name!"); return; }
+        
+        let text = `*New Cake Order*%0A*Customer Name:* ${name}%0A*Cake Type:* ${cake}%0A*Note:* ${msg}`;
+        window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
